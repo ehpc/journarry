@@ -10,6 +10,19 @@ build:
       context: web
       docker:
         dockerfile: Dockerfile.dev
+      sync:
+        infer:
+          - '**/*.ts'
+          - '**/*.tsx'
+          - '**/*.js'
+          - '**/*.jsx'
+          - '**/*.css'
+          - '**/*.json'
+          - '**/*.html'
+          - '**/*.mjs'
+          - '**/*.ico'
+          - '**/*.svg'
+          - '**/*.png'
   local:
     push: false
 deploy:
@@ -31,3 +44,9 @@ deploy:
         setValueTemplates:
           image.repository: "{{.IMAGE_REPO_journarry_web}}"
           image.tag: "{{.IMAGE_TAG_journarry_web}}@{{.IMAGE_DIGEST_journarry_web}}"
+portForward:
+  - resourceType: service
+    resourceName: traefik
+    port: 8042
+    localPort: 8042
+    namespace: minikube-journarry

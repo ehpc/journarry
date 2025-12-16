@@ -16,14 +16,13 @@ eval $(minikube -p ${CLUSTER_NAME} docker-env)
 minikube profile ${CLUSTER_NAME}
 
 # Install Traefik via Helm
-if ! helm list -n ${CLUSTER_NAME} -o json | jq -e 'any(.[]; .name == "traefik")' > /dev/null; then
-  helm --kube-context ${CLUSTER_NAME} repo add traefik https://traefik.github.io/charts
-  helm --kube-context ${CLUSTER_NAME} repo update
-  helm --kube-context ${CLUSTER_NAME} upgrade --install traefik traefik/traefik \
-    -n ${CLUSTER_NAME} \
-    --create-namespace \
-    -f ${TRAEFIK_CONFIG_PATH}
-fi
+helm --kube-context ${CLUSTER_NAME} repo add traefik https://traefik.github.io/charts
+helm --kube-context ${CLUSTER_NAME} repo update
+helm show crds traefik/traefik | kubectl apply --server-side --force-conflicts -f -
+helm --kube-context ${CLUSTER_NAME} upgrade --install traefik traefik/traefik \
+  -n ${CLUSTER_NAME} \
+  --create-namespace \
+  -f ${TRAEFIK_CONFIG_PATH}
 
 skaffold config set --global collect-metrics false
 skaffold config set --kube-context ${CLUSTER_NAME} local-cluster true

@@ -1,3 +1,5 @@
+experimental:
+  otlpLogs: true
 ports:
   web:
     exposedPort: 8042
@@ -20,5 +22,19 @@ gateway:
 logs:
   general:
     level: INFO
+    otlp:
+      enabled: true
   access:
     enabled: true
+    otlp:
+      enabled: true
+metrics:
+  otlp:
+    enabled: true
+tracing:
+  otlp:
+    enabled: true
+experimental:
+  otlpLogs: true
+additionalArguments:
+  - --experimental.otlpLogs=true
