@@ -22,6 +22,7 @@ jobs:
         with:
           bun-version: '1'
       - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run lint
       - run: bun run build
       - name: Exercise built home page
         run: |
